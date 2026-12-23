@@ -838,6 +838,25 @@ input,select,textarea{font-size:max(16px,1em)}
   text-shadow:0 2px 0 #175A0B,-1px 0 0 rgba(23,90,11,.9),1px 0 0 rgba(23,90,11,.9)}
 .bar i,.xr-bar i{background:radial-gradient(ellipse 60% 40% at 50% -10%,rgba(255,255,255,.3),rgba(255,255,255,0) 70%),
   linear-gradient(180deg,#7ED957,#46A80A 56%,#2A7304)}
+
+/* ===== Home/path alignment grid (2026-12-24): straight, symmetric, no overlap ===== */
+.top .row{height:48px;align-items:center}
+.hdrlogo{height:46px}
+.tc{align-items:center}
+.ib{width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0}
+.top .chips{gap:8px;align-items:stretch}
+.top .chp{flex:1 1 0;height:48px;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center}
+.prog{height:20px;align-items:center}
+.banner{inset-inline:16px;height:76px;box-sizing:border-box}
+.st{width:112px;height:112px;justify-content:center;align-items:center}
+.dot{width:88px;height:88px;margin:0;flex:none}
+.cur .dot{width:96px;height:96px;margin:0}
+.stic{padding:14px}
+.cur .stic{padding:16px}
+.bdg{width:36px;height:36px;bottom:-2px;inset-inline-end:-2px}
+.bub{top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4}
+.tabs{align-items:stretch}
+.tab{flex:1 1 0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 </style>
 </head>
 <body>
@@ -1090,11 +1109,13 @@ const LOCK=h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',stroke
 const BACK=h('svg',{viewBox:'0 0 24 24','aria-hidden':true},h('path',{d:'M9 5l7 7-7 7'}));
 
 function layout(W){
-  const amp=Math.max(0,Math.min(84,W*.22,W/2-72)),pat=[0,1,0,-1],pos=[],ban=[];let y=128; /* באנר א׳ חופף את תחתית הרב ומסתיר את החיתוך */
-  STAGES.forEach(s=>{ban.push(y);y+=86;const k=s.r[1]-s.r[0]+1;
-    for(let j=0;j<k;j++)pos.push({x:W/2+pat[j%4]*amp,y:y+50+j*102});
-    y=pos[pos.length-1].y+74;});
-  return {pos,ban,H:y};
+  /* Clean grid 2026-12-24: disc 88 (cur 96) + badge, spacing 130 > disc+badge,
+     symmetric alternating offsets continuous across stages, no overlaps. */
+  const amp=Math.max(0,Math.min(78,W*.2,W/2-78)),pat=[0,1,0,-1],pos=[],ban=[];let y=128; /* באנר א׳ חופף את תחתית הרב ומסתיר את החיתוך */
+  STAGES.forEach(s=>{ban.push(y);const first=y+76+80,k=s.r[1]-s.r[0]+1;
+    for(let j=0;j<k;j++){const n=s.r[0]+j;pos.push({x:W/2+pat[(n-1)%4]*amp,y:first+j*130});}
+    y=pos[pos.length-1].y+80;});
+  return {pos,ban,H:y+16};
 }
 
 function Path({dn,open,op}){
@@ -1112,7 +1133,7 @@ function Path({dn,open,op}){
     STAGES.map((s,i)=>h('div',{key:'b'+i,id:'stage-'+i,className:'banner',style:{top:L.ban[i]}},
       h('div',null,h('div',{className:'bt'},'שלב '+s.L),h('h2',null,s.n)))),
     S.map(s=>{const p=L.pos[s.n-1],c=dn[s.n]?'done':op&&op[s.n]?'cur':'wait',first=(S.find(x=>!dn[x.n]&&op&&op[x.n])||{}).n;
-      return h('button',{key:s.n,className:'st '+c+(c==='cur'&&s.n===first?' first':''),style:{left:p.x,top:p.y-42},onClick:()=>open(s.n),'aria-label':`תחנה ${s.n}: ${s.t}, ${STXT[c]}`},
+      return h('button',{key:s.n,className:'st '+c+(c==='cur'&&s.n===first?' first':''),style:{left:p.x,top:p.y-56},onClick:()=>open(s.n),'aria-label':`תחנה ${s.n}: ${s.t}, ${STXT[c]}`},
         c==='cur'&&s.n===first&&h('span',{className:'bub'},'יאללה!'),
         h('span',{className:'dot'},h('img',{className:'stic',src:STIC[s.id],alt:'',draggable:false,loading:'lazy'}),
           c==='done'&&h('span',{className:'bdg ok'},CHECK),
