@@ -421,6 +421,14 @@ input[type=text],input[type=number],input[type=date],input[type=password],select
 .btn.small{padding:10px 22px;font-size:16px;width:auto;display:block;margin-inline:auto}
 .wel .btn{width:100%}
 .wel .btn.small{width:auto}
+
+/* ===== Celebration ===== */
+.celeb{position:relative;overflow:hidden}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;opacity:.95;animation:confFall linear infinite}
+@keyframes confFall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
+.celeb-sub{text-align:center;font:600 20px "Fredoka","Rubik",sans-serif;color:#0B3FA8;margin:4px 0 16px}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -1199,8 +1207,11 @@ function Reg({reg,setReg,exitTo,finish}){
 }
 function RegDone({r,go,saveDate,saved}){
   const nm=r.name.trim(),A=r.calc,single=A.out&&A.out.length===1&&A.out[0].res&&!A.out[0].res.err&&A.out[0].res.options.length===1;
-  return h('div',{className:'page'},h('div',{style:{display:'flex',justifyContent:'center'}},h(Rabbi,{pose:'welcome',size:96,label:'דמות הרב'})),
-    h('h1',{className:'stitle',style:{textAlign:'center'}},nm?`מזל טוב, ${nm}`:'מזל טוב'),
+  try{localStorage.setItem('bm_celebrated','1')}catch(e){}
+  const conf=Array.from({length:42},(_,i)=>h('i',{key:i,style:{left:(i*37%100)+'%',background:['#FFC21C','#1763E8','#3FBF2A','#FF6B9D','#7A5FE0'][i%5],animationDelay:(i%14*0.18)+'s',animationDuration:(2.6+i%5*0.5)+'s',transform:`rotate(${i*47%360}deg)`}}));
+  return h('div',{className:'page celeb'},h('div',{className:'confetti','aria-hidden':true},conf),h('div',{style:{display:'flex',justifyContent:'center'}},h(Rabbi,{pose:'welcome',size:170,label:'הרב חוגג'})),
+    h('h1',{className:'stitle',style:{textAlign:'center',fontSize:42}},nm?`מזל טוב, ${nm}! 🎉`:'מזל טוב! 🎉'),
+    h('p',{className:'celeb-sub'},'עברנו את השלב הראשון — יוצאים לדרך!'),
     A.noeng&&h('p',{className:'err',role:'alert'},'מנוע החישוב Hebcal לא נטען, ולכן אין תאריך. אפשר לחשב במחשבון כשיש חיבור.'),
     !A.noeng&&A.out.length>1&&h('p',{className:'warn'},'חלק מהפרטים לא היו בטוחים, ולכן מוצגות כל האפשרויות. האפליקציה לא בוחרת ביניהן.'),
     !A.noeng&&A.out.map((e,k)=>e.res.err?h('p',{key:k,className:'err',role:'alert'},e.res.err):h('div',{key:k},
@@ -1215,7 +1226,7 @@ function RegDone({r,go,saveDate,saved}){
     h('div',{className:'card'},h('h2',null,'מה זה, ומה זה לא'),
       h('p',null,'הפרשה שחושבה היא פרשת השבת שבה או אחרי תאריך הבר מצווה, לפי נתוני הלידה. זה לא בהכרח מה שייקרא בפועל באירוע: לכך נדרש תאריך הקריאה או תיעוד.'),
       h('p',null,'קריאת חול לתרגול, פרשת השבוע, ותכנון הקריאה באירוע הם שלושה דברים שונים.')),
-    h('button',{className:'btn',onClick:()=>go({v:'path'})},'למסלול'));
+    h('button',{className:'btn',onClick:()=>go({v:'path'})},'למסלול!'));
 }
 const MONTHS=[['7','תשרי'],['8','חשוון'],['9','כסלו'],['10','טבת'],['11','שבט'],['A','אדר (שנה פשוטה)'],['12','אדר א׳ (שנה מעוברת)'],['13','אדר ב׳ (שנה מעוברת)'],['1','ניסן'],['2','אייר'],['3','סיוון'],['4','תמוז'],['5','אב'],['6','אלול']];
 function Opt({name,val,cur,set,children}){return h('label',{className:'opt'},h('input',{type:'radio',name,checked:cur===val,onChange:()=>set(val)}),children)}
