@@ -397,6 +397,21 @@ input[type=text],input[type=number],input[type=date],input[type=password],select
 #pathbox{margin-top:34px}
 .masc{top:0}
 .app{padding-bottom:150px}
+
+/* ===== Compact header + clean opening (2026-12-23) ===== */
+.top{padding:8px 14px 10px}
+.hdrlogo{height:34px}
+.ib{width:38px;height:38px;min-height:38px}
+.top .cnt{font-size:15px;margin-top:0}
+.top .cnt2{font-size:12.5px}
+.bar{height:12px;margin:5px 0 7px}
+.chips{gap:6px}
+.chp{flex:1;min-height:32px;border-radius:99px;font-size:13px;padding:2px 4px;box-shadow:0 3px 0 #8FB0E4,inset 0 2px 0 #fff}
+.chp[aria-current="true"]{box-shadow:0 3px 0 #B97E00,inset 0 2px 0 rgba(255,255,255,.85)}
+.note{margin-top:10px}
+#pathbox{margin-top:8px}
+.wel{padding-top:calc(env(safe-area-inset-top,0px) + 34px)}
+.applogo{margin-top:6px;width:min(280px,78vw)}
 </style>
 </head>
 <body>
@@ -517,8 +532,7 @@ function Welcome({enter,goCalc,goParent,goReg,goTeacher}){
     h('button',{className:'btn',onClick:goReg},'יאללה, מתחילים!'),
     h('button',{className:'btn sec',onClick:enter},'כניסה מהירה'),
     h('button',{className:'btn sec',onClick:goParent},'כניסת הורה'),
-    h('button',{className:'btn sec',onClick:goTeacher},'כניסת מורה'),
-    h('button',{className:'card wc',onClick:goCalc},h('b',null,'מחשבון בר מצווה'),h('span',{className:'muted'},'מתי ואיזו פרשה?')));
+    h('button',{className:'btn sec',onClick:goTeacher},'כניסת מורה'));
 }
 function Profile({prof,upd,cnt,ex,go}){
   return h('div',{className:'page'},h(TopBack,{onClick:()=>go({v:'path'}),label:'למסלול'}),
@@ -1276,9 +1290,8 @@ function App(){
           h('button',{className:'ib','aria-label':'הגדרות',onClick:()=>go({v:'set'})},I_SET))),
       h('div',{className:'cnt'},cnt>=25?'מוכן לבר־מצווה! 🎉':'יאללה, ממשיכים במסע!'),h('div',{className:'cnt2'},`${cnt} מתוך 25 תחנות · הדרך לבר־מצווה מתקצרת`),
       h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:(cnt*4)+'%'}})),
-      h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},s.L)))),
+      h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},['קריאת התורה','תפילין וקריאה','הלכות יומיום'][i])))),
       h('p',{key:'n',className:'note'},'התחנה הבאה מחכה לך 👇'),
-      h('div',{key:'ex',className:'card',style:{margin:'10px 16px 0'}},h('h2',null,'מתחילים כאן'),h('div',{className:'exl'},['level','plan','vay'].map(k=>h('button',{key:k,className:'btn sec',onClick:()=>go({v:'ex',id:k})},h('span',null,EXT[k]),h('small',null,dn[EXN[k]]?'אלוף! 🏆':EXS[k]))))),
       h(Path,{key:'p',dn:dn3,op:opn,open:n=>go({v:'st',n})}),h(Backup,{key:'bk',dn,restore})],
     view.v==='st'&&h(Station,{n:view.n,go,prof,tch}),
     (view.v==='tch'||view.v==='tch-st')&&!tUn&&h(TeacherLock,{go,onOk:()=>setTUn(true)}),
