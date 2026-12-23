@@ -450,6 +450,27 @@ input[type=text],input[type=number],input[type=date],input[type=password],select
 .masc .hill{width:min(310px,88vw);height:50px;bottom:-4px}
 .wel .stitle{margin-top:14px;position:relative;z-index:3}
 .boot-hill{position:absolute;left:50%;transform:translateX(-50%);width:min(380px,96vw);height:60px;top:calc(50% - 3vh + min(47.8vw,208px) - 50px);pointer-events:none}
+
+/* ===== Royal glossy shine (2026-12-23) ===== */
+.btn,.btn.sec,.btn2,.opt,.chp,.tag,.bub,.tab[aria-current="page"],.gback,.mic{position:relative;overflow:hidden}
+.btn::before,.btn.sec::before,.btn2::before,.opt::before,.chp::before,.tag::before,.bub::before,.tab[aria-current="page"]::before,.gback::before,.mic::before{
+  content:"";position:absolute;left:3%;right:3%;top:3%;height:46%;border-radius:99px;
+  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.28) 55%,rgba(255,255,255,0));
+  pointer-events:none;z-index:1}
+.btn2::before,.opt::before,.chp::before,.tag::before{opacity:.55}
+.btn:not(.sec):not([disabled])::after{
+  content:"";position:absolute;top:-20%;bottom:-20%;width:34%;left:-45%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-18deg);pointer-events:none;z-index:1;animation:shineSweep 3.2s ease-in-out infinite}
+@keyframes shineSweep{0%,55%{left:-45%}85%,100%{left:115%}}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none;display:none}}
+.btn{box-shadow:0 7px 0 #176B0E,0 16px 24px rgba(39,153,26,.4),inset 0 3px 0 rgba(255,255,255,.7),inset 0 -6px 10px rgba(0,80,0,.25)}
+.btn.sec{box-shadow:0 7px 0 #07286E,0 16px 24px rgba(11,63,168,.4),inset 0 3px 0 rgba(255,255,255,.6),inset 0 -6px 10px rgba(7,40,110,.35)}
+.dot{box-shadow:0 7px 0 rgba(11,63,168,.35),0 16px 24px rgba(11,63,168,.3),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -8px 12px rgba(11,63,168,.25)}
+.cur .dot{box-shadow:0 8px 0 #07286E,0 20px 30px rgba(11,63,168,.5),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -8px 12px rgba(7,40,110,.4)}
+.done .dot{box-shadow:0 7px 0 #B97E00,0 16px 24px rgba(217,142,0,.45),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -8px 12px rgba(150,90,0,.3)}
+.banner,.tabs,.card,.xr-bub{position:relative}
+.banner::before,.tabs::before{content:"";position:absolute;left:2%;right:2%;top:3px;height:42%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
 </style>
 </head>
 <body>
