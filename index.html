@@ -491,6 +491,27 @@ body{background:linear-gradient(180deg,#7EC8FF 0%,#B8E4FF 34%,#E8F7FF 58%,#FFF6D
 .gback{top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-start:max(12px,calc(50vw - 203px))}
 .tabs{width:calc(100% - 24px);max-width:406px}
 .wel-m{position:relative}
+
+/* ===== Urgent visual fix 2026-12-23 21:15 screenshots ===== */
+html,body{overflow-x:hidden;width:100%}
+body{margin:0}
+.app{width:100%;max-width:430px;margin:0 auto}
+#pathbox{width:100%;overflow:hidden;margin-top:0}
+#pathbox>svg{width:100%}
+.top{width:100%;box-sizing:border-box;padding-inline:14px}
+.prog{display:flex;align-items:center;gap:8px;margin:8px 0 8px}
+.prog .bar{flex:1;margin:0;height:16px;border-radius:99px}
+.prog .bar i{background:linear-gradient(180deg,#FFE066,#FFB300 55%,#E07B00);border-radius:99px;box-shadow:inset 0 2px 0 rgba(255,255,255,.85)}
+.pstar{font-size:18px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ppct{color:#FFE08A;font-weight:900;font-size:14px;min-width:38px;text-align:center;text-shadow:0 1px 0 #07286E}
+.banner{height:72px;justify-content:center;text-align:center;padding:8px 18px}
+.banner>div{display:flex;flex-direction:column;align-items:center;gap:1px}
+.banner h2{max-width:none;text-align:center}
+.banner .bt{text-align:center}
+.wait .stic{filter:none;opacity:.92}
+.wait .dot{background:radial-gradient(circle at 34% 24%,#FFFFFF,#CFE4FF 72%)}
+.cur .stic,.done .stic{filter:drop-shadow(0 5px 6px rgba(23,49,94,.3)) saturate(1.15)}
+.masc{top:8px;z-index:1}
 </style>
 </head>
 <body>
@@ -742,12 +763,11 @@ const CHECK=h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strok
 const LOCK=h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.6,strokeLinecap:'round','aria-hidden':true},h('rect',{x:5,y:11,width:14,height:9,rx:2,fill:'currentColor',stroke:'none'}),h('path',{d:'M8 11V8a4 4 0 0 1 8 0v3'}));
 const BACK=h('svg',{viewBox:'0 0 24 24','aria-hidden':true},h('path',{d:'M9 5l7 7-7 7'}));
 
-const MASCH=112; /* הרב מציץ מעל הבאנר הראשון; החיתוך מוסתר מאחוריו */
 function layout(W){
-  const amp=Math.min(88,W*.23),pat=[0,1,0,-1],pos=[],ban=[];let y=6+MASCH;
-  STAGES.forEach(s=>{ban.push(y);y+=92;const k=s.r[1]-s.r[0]+1;
-    for(let j=0;j<k;j++)pos.push({x:W/2+pat[j%4]*amp,y:y+64+j*112});
-    y=pos[pos.length-1].y+96;});
+  const amp=Math.min(84,W*.22),pat=[0,1,0,-1],pos=[],ban=[];let y=146; /* רב שלם (132px) מעל באנר א׳, בלי חיתוך */
+  STAGES.forEach(s=>{ban.push(y);y+=86;const k=s.r[1]-s.r[0]+1;
+    for(let j=0;j<k;j++)pos.push({x:W/2+pat[j%4]*amp,y:y+50+j*102});
+    y=pos[pos.length-1].y+74;});
   return {pos,ban,H:y};
 }
 
@@ -761,10 +781,10 @@ function Path({dn,open,op}){
       h('path',{key:'b'+n,d:p,fill:'none',stroke:on?'var(--stitch-done)':'var(--stitch-todo)',strokeWidth:2,strokeLinecap:'round',strokeDasharray:'5 7'}));}});
   return h('div',{id:'pathbox',style:{height:L.H}},
     h('svg',{width:W,height:L.H,viewBox:`0 0 ${W} ${L.H}`,'aria-hidden':true},segs),
-    h('div',{className:'masc',style:{top:'0px'}},h('img',{src:mb?FLOW.poster:FLOW.wave,alt:'דמות הרב מלווה את המסלול','data-pose':'wave',className:'rabbi-anim',draggable:false,onError:()=>setMb(true),style:{width:'150px',height:'150px',objectFit:'contain',display:'block',background:'transparent'}})),
+    h('div',{className:'masc',style:{top:'8px'}},h('img',{src:mb?FLOW.poster:FLOW.wave,alt:'דמות הרב מלווה את המסלול','data-pose':'wave',className:'rabbi-anim',draggable:false,onError:()=>setMb(true),style:{width:'132px',height:'132px',objectFit:'contain',display:'block',background:'transparent'}})),
     STAGES.map((s,i)=>h('div',{key:'b'+i,id:'stage-'+i,className:'banner',style:{top:L.ban[i]}},
       h('div',null,h('div',{className:'bt'},'שלב '+s.L),h('h2',null,s.n)))),
-    S.map(s=>{const p=L.pos[s.n-1],c=dn[s.n]?'done':op&&op[s.n]?'cur':'wait',first=0;
+    S.map(s=>{const p=L.pos[s.n-1],c=dn[s.n]?'done':op&&op[s.n]?'cur':'wait',first=(S.find(x=>!dn[x.n]&&op&&op[x.n])||{}).n;
       return h('button',{key:s.n,className:'st '+c+(c==='cur'&&s.n===first?' first':''),style:{left:p.x,top:p.y-42},onClick:()=>open(s.n),'aria-label':`תחנה ${s.n}: ${s.t}, ${STXT[c]}`},
         c==='cur'&&s.n===first&&h('span',{className:'bub'},'יאללה!'),
         h('span',{className:'dot'},h('img',{className:'stic',src:STIC[s.id],alt:'',draggable:false,loading:'lazy'}),
@@ -1343,14 +1363,20 @@ function App(){
   useEffect(()=>{applyTheme(prof.theme)},[prof.theme]);
   const [par,upPar]=useLocal(PAR,{prep:{},lists:{},shab:false});
   const [ltab,setLtab]=useState('tasks');
-  const [tch,upTch]=useLocal(TCH,{}),[tUn,setTUn]=useState(false),opn={};S.forEach(x=>{opn[x.n]=stOpen(tch,x.id,prof.minhag)});const nOpen=S.filter(x=>opn[x.n]).length;
+  const [tch,upTch]=useLocal(TCH,{}),[tUn,setTUn]=useState(false);
   useLayoutEffect(()=>{try{const b=document.getElementById('boot');if(!b)return;const t=window.__bootT0,w=Math.max(0,1100-(typeof t==='number'?performance.now()-t:1100));const rm=REDUCED();setTimeout(()=>{if(rm){b.remove();return}b.classList.add('out');setTimeout(()=>{try{b.remove()}catch(e){}},260)},w)}catch(e){}},[]);
   const [view,setView]=useState(()=>({v:prof.entered?'path':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
   const dn={1:!!(rec[1]&&rec[1].done),2:!!(rec[2]&&rec[2].done),3:!!(rec[3]&&rec[3].done)},ex=dn[1]+dn[2]+dn[3];
   const [d3,setD3]=useState(()=>{const o=Object.assign({},DONE3.get()||{});
     /* מיגרציה: תרגול קריאה שהושלם בעבר (bm_v2_s3) מסמן את תחנות הקריאה */
-    const s3=STORES[3].get();if(s3&&s3.done&&!o['tr-1']){['tr-1','tr-2','tr-3','tr-4','tr-5'].forEach(id=>o[id]=true);DONE3.set(o)}
-    return o}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length;
+    const s3=STORES[3].get();if(s3&&s3.done&&!o['tr-1']){['tr-1','tr-2','tr-3','tr-4','tr-5'].forEach(id=>o[id]=true)}
+    /* מיגרציה מהתקדמות פסוקים: הגיע לעלייה 2/3/הכול => הקודמות הושלמו */
+    try{const pv=PVERS.get()||{};Object.keys(pv).forEach(k=>{const sec=k.split(':').pop(),dnv=(pv[k]&&pv[k].done)||[];
+      if(!dnv.some(Boolean))return;
+      if(sec==='2')o['tr-1']=true;
+      if(sec==='3'){o['tr-1']=true;o['tr-2']=true}
+      if(sec==='all'){o['tr-1']=true;o['tr-2']=true;o['tr-3']=true}})}catch(e){}
+    DONE3.set(o);return o}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length,opn={};S.forEach(x=>{opn[x.n]=x.n===1||!!dn3[x.n]||!!dn3[x.n-1]});
   const markDone=id=>{const o=Object.assign({},DONE3.get()||{});o[id]=true;DONE3.set(o);setD3(o)};
   const [reg,setReg]=useState(null),[regRes,setRegRes]=useState(null),[chosen,setChosen]=useState(''),[pdata,setPdata]=useState(null),[hist,setHist]=useState([]);
   const go=x=>{if(view.v==='path')sy.current=scrollY;setHist(hh=>hh.concat([view]).slice(-30));setView(x)};
@@ -1387,7 +1413,7 @@ function App(){
           h('button',{className:'ib','aria-label':'אזור הורים',onClick:()=>go({v:'par'})},I_PAR),
           h('button',{className:'ib','aria-label':'הפרופיל שלי',onClick:()=>go({v:'prof'})},I_USER),
           h('button',{className:'ib','aria-label':'הגדרות',onClick:()=>go({v:'set'})},I_SET))),
-      h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:(cnt*4)+'%'}})),
+      h('div',{className:'prog'},h('span',{className:'pstar','aria-hidden':true},'⭐'),h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:Math.max(cnt*4,cnt?8:0)+'%'}})),h('span',{className:'ppct'},(cnt*4)+'%')),
       h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},['קריאת התורה','תפילין וקריאה','הלכות יומיום'][i])))),
       h(Path,{key:'p',dn:dn3,op:opn,open:n=>go({v:'st',n})}),h(Backup,{key:'bk',dn,restore})],
     view.v==='st'&&h(Station,{n:view.n,go,prof,tch,done:!!d3[S[view.n-1].id],markDone}),
