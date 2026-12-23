@@ -595,6 +595,7 @@ function Profile({prof,upd,cnt,ex,go}){
       h('dt',null,'מנהג הלכה'),h('dd',null,prof.minhag||'לא נבחר'),
       h('dt',null,'התקדמות'),h('dd',null,`${cnt} מתוך 25 תחנות; ${ex} מתוך 3 תרגולים קיימים`),
       h('dt',null,'נקודות השלמה'),h('dd',null,`${(cnt+ex)*10} (לא מדד ליכולת)`))),
+    h('button',{className:'btn sec',onClick:()=>go({v:'review'})},'חזרה על מה שלמדתי'),
     h('button',{className:'btn sec',onClick:()=>go({v:'par'})},'לאזור ההורים'),
     h('button',{className:'btn sec',onClick:()=>go({v:'set'})},'להגדרות'));
 }
@@ -1309,8 +1310,7 @@ function Review({rec,go}){
   return h('div',{className:'page'},h('h1',{className:'stitle'},'חזרה על מה שלמדתי'),
     h('button',{className:'btn',onClick:()=>go({v:'path'})},'למסלול'),
     it.length?h('div',{className:'card rv'},h('ul',{style:{listStyle:'none',padding:0,margin:0}},it.map((x,i)=>h('li',{key:i},h('b',null,x[0]),h('p',{className:'muted'},x[1]),h('button',{className:'btn sec',onClick:()=>go(x[2])},x[3])))))
-    :h('div',{className:'card'},h('p',null,'עדיין לא סיימת תרגול, וזה בסדר גמור. כשתסיים משהו, הוא יופיע כאן ותוכל לחזור אליו.'),h('p',{className:'muted'},'אפשר להתחיל מהמסלול.')),
-    h('p',{className:'muted',style:{marginTop:10}},'המסך הזה רק מציג מה שכבר נשמר. הכניסה אליו לא משנה את ההתקדמות.'));
+    :h('div',{className:'card'},h('p',null,'עוד לא סיימת תרגול. כשתסיים, הוא יופיע כאן לחזרה.')));
 }
 const RG0=()=>({i:0,name:'',f:{mode:'g',d:'',m:'',y:'',sunset:'',il:'',hm:'',hy:''},minhag:'',minhagA:'',nusach:'',nusachA:'',err:''});
 const regSteps=r=>r.f.mode==='g'?['name','birth','sunset','place','minhag','nusach']:['name','birth','place','minhag','nusach'];
@@ -1427,7 +1427,7 @@ function App(){
   const [ltab,setLtab]=useState('tasks');
   const [tch,upTch]=useLocal(TCH,{}),[tUn,setTUn]=useState(false),opn={};S.forEach(x=>{opn[x.n]=stOpen(tch,x.id,prof.minhag)});const nOpen=S.filter(x=>opn[x.n]).length;
   useLayoutEffect(()=>{try{const b=document.getElementById('boot');if(!b)return;const t=window.__bootT0,w=Math.max(0,1100-(typeof t==='number'?performance.now()-t:1100));const rm=REDUCED();setTimeout(()=>{if(rm){b.remove();return}b.classList.add('out');setTimeout(()=>{try{b.remove()}catch(e){}},260)},w)}catch(e){}},[]);
-  const [view,setView]=useState(()=>({v:prof.entered?'review':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
+  const [view,setView]=useState(()=>({v:prof.entered?'path':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
   const dn={1:!!(rec[1]&&rec[1].done),2:!!(rec[2]&&rec[2].done),3:!!(rec[3]&&rec[3].done)},ex=dn[1]+dn[2]+dn[3];
   const [d3]=useState(()=>DONE3.get()||{}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length;
   const [reg,setReg]=useState(null),[regRes,setRegRes]=useState(null),[chosen,setChosen]=useState(''),[pdata,setPdata]=useState(null),[hist,setHist]=useState([]);
