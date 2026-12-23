@@ -921,6 +921,56 @@ body{background:linear-gradient(180deg,#7EC8FF 0%,#B8E4FF 34%,#E8F7FF 58%,#FFF6D
 .stic{border-radius:50%}
 .bdg{z-index:5;width:38px;height:38px;bottom:-6px;inset-inline-end:-6px;overflow:visible}
 @media(min-width:1024px){.banner h2{font-size:25px}}
+
+/* ===== Full audit fix 2026-12-24 (screenshot-verified) ===== */
+html{scrollbar-gutter:auto;scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
+.gback{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:60}
+.page{padding-inline:20px}
+.wel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 40px);gap:6px;padding-top:24px}
+.wel .applogo{width:min(300px,78vw);margin:0 auto}
+.wel-m{margin:-6px auto -34px;position:relative;z-index:1}
+.wel .stitle{position:relative;z-index:2;margin:0 0 18px;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.wel .btn{margin-top:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.opt{justify-content:center;text-align:center;width:100%}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g3 input{width:100%;box-sizing:border-box}
+.tabs{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.app{padding-bottom:110px}
+.bub{font-size:15px;padding:5px 16px}
+.stic{border-radius:0}
+.dot{overflow:visible}
+@media(min-width:1024px){.app{width:620px;max-width:620px}.tabs{width:596px;max-width:596px}#pathbox{max-width:620px}}
+/* ===== Royal celebration ===== */
+.celeb{position:relative;overflow:hidden;border-radius:0;background:radial-gradient(ellipse at 50% 34%,#2B6BFF 0%,#0B3FA8 46%,#041E56 100%);min-height:calc(100vh - 20px);color:#fff;text-align:center;padding:70px 20px 40px;margin:-8px -4px 0}
+.celeb .muted,.celeb .celeb-sub{color:#DCEBFF!important}
+.celeb .big-parasha{color:#FFD94D;text-shadow:0 3px 0 #9A6200,0 8px 22px rgba(0,0,0,.45)}
+.rc-banners{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none;z-index:1}
+.rc-banner{width:54px;height:150px;background:linear-gradient(180deg,#2B7FFF,#0B3FA8);border:3px solid #FFC21C;border-top:0;border-radius:0 0 14px 14px;position:relative;transform-origin:top center;animation:rcDrop .9s cubic-bezier(.2,1.4,.4,1) both,rcSway 3.2s ease-in-out 1s infinite}
+.rc-banner::after{content:"★";position:absolute;bottom:14px;left:0;right:0;color:#FFD94D;font-size:24px}
+.rc-banner.b2{height:110px;animation-delay:.12s,1.1s}.rc-banner.b3{height:170px;animation-delay:.22s,1.2s}.rc-banner.b4{height:110px;animation-delay:.12s,1.1s}
+@keyframes rcDrop{from{transform:translateY(-110%)}to{transform:translateY(0)}}
+@keyframes rcSway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+.rc-trumpets{position:absolute;top:34%;left:0;right:0;display:flex;justify-content:space-between;padding:0 2px;font-size:64px;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.rc-trumpets span{animation:rcToot 1.1s ease-in-out infinite}
+.rc-trumpets span:last-child{transform:scaleX(-1);animation-delay:.18s}
+@keyframes rcToot{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -10px;rotate:4deg}}
+.rc-title{position:relative;z-index:2;font-family:"Fredoka","Rubik",sans-serif;font-weight:700;font-size:clamp(52px,15vw,84px);line-height:1.05;color:#FFE066;-webkit-text-stroke:3px #9A6200;text-shadow:0 4px 0 #9A6200,0 10px 0 rgba(0,0,0,.25),0 22px 44px rgba(0,0,0,.5);animation:rcPop .8s cubic-bezier(.2,1.8,.4,1) both;margin:6px 0 4px}
+@keyframes rcPop{0%{transform:scale(.2) rotate(-6deg);opacity:0}60%{transform:scale(1.14) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.rc-spark{position:absolute;inset:0;pointer-events:none;z-index:1;background-image:radial-gradient(circle 3px at 12% 22%,#FFE066 98%,transparent),radial-gradient(circle 2px at 84% 18%,#fff 98%,transparent),radial-gradient(circle 3px at 70% 40%,#FFD94D 98%,transparent),radial-gradient(circle 2px at 26% 52%,#fff 98%,transparent),radial-gradient(circle 3px at 92% 60%,#FFE066 98%,transparent),radial-gradient(circle 2px at 8% 68%,#fff 98%,transparent);animation:rcTwinkle 1.4s ease-in-out infinite alternate}
+@keyframes rcTwinkle{from{opacity:.35}to{opacity:1}}
+.celeb .btn{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){.rc-banner,.rc-trumpets span,.rc-title,.rc-spark{animation:none}}
+.wel-m{margin:0 auto 2px}
+.wel-m img{width:170px!important;height:170px!important}
+.bub{top:-46px;z-index:6}
+.st{overflow:visible}
+.bub{isolation:isolate;color:#5A3A00!important}
+.bub::before{z-index:-1}
+.rc-trumpets{top:27%}
+.celeb-sub{padding-inline:64px;position:relative;z-index:2}
+.rc-title{margin-top:44px}
 </style>
 </head>
 <body>
@@ -1703,6 +1753,12 @@ function Reg({reg,setReg,exitTo,finish}){
     h('button',{className:'btn',disabled:!can,onClick:next},last?'סיום וחישוב':'המשך'),
     (id==='minhag'||id==='nusach')&&h('button',{className:'btn sec',onClick:skip},'דילוג'));
 }
+
+function RoyalCeleb({title}){return h('div',{'aria-hidden':true},
+  h('div',{className:'rc-spark'}),
+  h('div',{className:'rc-banners'},h('div',{className:'rc-banner b1'}),h('div',{className:'rc-banner b2'}),h('div',{className:'rc-banner b3'}),h('div',{className:'rc-banner b4'})),
+  h('div',{className:'rc-trumpets'},h('span',null,'🎺'),h('span',null,'🎺')),
+  h('div',{className:'rc-title'},title));}
 function RegDone({r,go,saveDate,saved,loadParasha}){
   const nm=r.name.trim(),A=r.calc;
   const [busy,setBusy]=useState(''),[err,setErr]=useState('');
@@ -1714,8 +1770,7 @@ function RegDone({r,go,saveDate,saved,loadParasha}){
     try{await loadParasha(o);go({v:'path'})}
     catch(e){setBusy('');setErr('לא הצלחנו לטעון את הפרשה. בדקו חיבור ונסו שוב.')}
   };
-  return h('div',{className:'page celeb'},h(Confetti),h('div',{style:{display:'flex',justifyContent:'center'}},h(Rabbi,{pose:'celebrate',size:190,label:'הרב חוגג'})),
-    h('h1',{className:'stitle',style:{textAlign:'center',fontSize:42}},nm?`מזל טוב, ${nm}! 🎉`:'מזל טוב! 🎉'),
+  return h('div',{className:'page celeb'},h(Confetti),h(RoyalCeleb,{title:nm?`מזל טוב, ${nm}!`:'מזל טוב!'}),h('div',{style:{display:'flex',justifyContent:'center',position:'relative',zIndex:2}},h(Rabbi,{pose:'celebrate',size:170,label:'הרב חוגג'})),
     h('p',{className:'celeb-sub'},'עברנו את השלב הראשון — יוצאים לדרך!'),
     A.noeng&&h('p',{className:'err',role:'alert'},'מנוע החישוב Hebcal לא נטען, ולכן אין תאריך. אפשר לחשב במחשבון כשיש חיבור.'),
     opts.length>1&&h('p',{className:'warn'},'חלק מהפרטים לא היו בטוחים, ולכן מוצגות כל האפשרויות. בחר את שלך.'),
@@ -1828,7 +1883,7 @@ function App(){
       h('div',{className:'prog'},h('span',{className:'pstar','aria-hidden':true},'⭐'),h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:Math.max(cnt*4,cnt?8:0)+'%'}})),h('span',{className:'ppct'},(cnt*4)+'%')),
       h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},['קריאת התורה','תפילין וקריאה','הלכות יומיום'][i])))),
       h(Path,{key:'p',dn:dn3,op:opn,hl,open:n=>{setHl(0);go({v:'st',n})}})],
-    view.v==='celeb'&&h('div',{className:'page celeb'},h(Confetti,{big:true}),h('div',{style:{display:'flex',justifyContent:'center'}},h(Rabbi,{pose:'celebrate',size:210,label:'הרב קופץ משמחה'})),h('h1',{className:'stitle',style:{textAlign:'center',fontSize:44}},'אלוף! 🏆'),h('p',{className:'celeb-sub'},celeb&&S[celeb-1]?('סיימת את תחנת '+S[celeb-1].t+'!'):'סיימת את התחנה!'),h('button',{className:'btn',style:{fontSize:23,padding:'20px 40px'},onClick:()=>{const nx=celeb<25?celeb+1:0;setHl(nx);setView({v:'path'});setTimeout(()=>{const el=document.getElementById('st-'+nx);if(el)el.scrollIntoView({block:'center',behavior:REDUCED()?'auto':'smooth'})},350)}},'אלוף! סיימתי')),
+    view.v==='celeb'&&h('div',{className:'page celeb'},h(Confetti,{big:true}),h(RoyalCeleb,{title:'אלוף! 🏆'}),h('div',{style:{display:'flex',justifyContent:'center',position:'relative',zIndex:2}},h(Rabbi,{pose:'celebrate',size:190,label:'הרב קופץ משמחה'})),h('p',{className:'celeb-sub'},celeb&&S[celeb-1]?('סיימת את תחנת '+S[celeb-1].t+'!'):'סיימת את התחנה!'),h('button',{className:'btn',style:{fontSize:23,padding:'20px 40px'},onClick:()=>{const nx=celeb<25?celeb+1:0;setHl(nx);setView({v:'path'});setTimeout(()=>{const el=document.getElementById('st-'+nx);if(el)el.scrollIntoView({block:'center',behavior:REDUCED()?'auto':'smooth'})},350)}},'אלוף! סיימתי')),
     view.v==='st'&&h(Station,{n:view.n,go,prof,tch,done:!!d3[S[view.n-1].id],markDone}),
     (view.v==='tch'||view.v==='tch-st')&&!tUn&&h(TeacherLock,{go,onOk:()=>setTUn(true)}),
     view.v==='tch'&&tUn&&h(Teacher,{tch,go}),
