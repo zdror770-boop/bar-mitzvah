@@ -412,6 +412,15 @@ input[type=text],input[type=number],input[type=date],input[type=password],select
 #pathbox{margin-top:8px}
 .wel{padding-top:calc(env(safe-area-inset-top,0px) + 34px)}
 .applogo{margin-top:6px;width:min(280px,78vw)}
+
+/* ===== Modern pill buttons (2026-12-23) ===== */
+.btn,.btn.sec,.btn2,.opt,.chp{border-radius:99px}
+.btn{padding:15px 26px;letter-spacing:.2px;transition:transform .08s ease,box-shadow .08s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(5px) scale(.99)}
+.btn.small{padding:10px 22px;font-size:16px;width:auto;display:block;margin-inline:auto}
+.wel .btn{width:100%}
+.wel .btn.small{width:auto}
 </style>
 </head>
 <body>
@@ -530,9 +539,7 @@ function Welcome({enter,goCalc,goParent,goReg,goTeacher}){
     h('div',{className:'wel-m'},h('img',{key:ph+(bad?'b':''),src,alt:open?'':'הרב מקבל את פניך','aria-hidden':open?true:undefined,'data-pose':open?'opening':'welcome',className:'rabbi-anim',width:190,height:190,draggable:false,onError:()=>{if(open)setPh('rest');else setBad(true)},style:{display:'block',width:'190px',height:'190px',objectFit:'contain',background:'transparent',pointerEvents:'none'}})),
     h('h1',{className:'stitle',style:{textAlign:'center',fontSize:32}},'המסע שלך מתחיל כאן'),
     h('button',{className:'btn',onClick:goReg},'יאללה, מתחילים!'),
-    h('button',{className:'btn sec',onClick:enter},'כניסה מהירה'),
-    h('button',{className:'btn sec',onClick:goParent},'כניסת הורה'),
-    h('button',{className:'btn sec',onClick:goTeacher},'כניסת מורה'));
+    h('button',{className:'btn sec small',onClick:goParent},'כניסת הורה'));
 }
 function Profile({prof,upd,cnt,ex,go}){
   return h('div',{className:'page'},h(TopBack,{onClick:()=>go({v:'path'}),label:'למסלול'}),
@@ -1174,8 +1181,8 @@ function Reg({reg,setReg,exitTo,finish}){
   const opts=(nm,cur,list,sf)=>h('div',{className:'opts',role:'radiogroup'},list.map(o=>h(Opt,{key:o[0],name:nm,val:o[0],cur,set:sf},o[1])));
   const inp=(k,i,t,ex)=>h('input',Object.assign({id:i,type:t||'text',inputMode:t==='number'?'numeric':undefined,value:f[k],onChange:e=>uf(k,e.target.value)},ex));
   let body;
-  if(id==='name')body=[h('h1',{key:'q',className:'rg-q'},'מה השם הפרטי שלך?'),h('label',{key:'l',className:'f',htmlFor:'rn'},'שם פרטי (לא חובה)'),h('input',{key:'i',id:'rn',type:'text',value:reg.name,maxLength:30,autoComplete:'off',onChange:e=>set({name:e.target.value})})];
-  else if(id==='birth')body=[h('h1',{key:'q',className:'rg-q'},'מה תאריך הלידה שלך?'),
+  if(id==='name')body=[h('h1',{key:'q',className:'rg-q'},'הרשמה — מה השם הפרטי שלך?'),h('label',{key:'l',className:'f',htmlFor:'rn'},'שם פרטי (לא חובה)'),h('input',{key:'i',id:'rn',type:'text',value:reg.name,maxLength:30,autoComplete:'off',onChange:e=>set({name:e.target.value})})];
+  else if(id==='birth')body=[h('h1',{key:'q',className:'rg-q'},'מחשבון בר מצווה'),h('p',{key:'s',className:'muted'},'מה תאריך הלידה שלך? נחשב מתי הבר מצווה ואיזו פרשה.'),
     h('div',{key:'m',className:'opts'},h(Opt,{name:'rmode',val:'g',cur:f.mode,set:v=>uf('mode',v)},'תאריך לועזי'),h(Opt,{name:'rmode',val:'h',cur:f.mode,set:v=>uf('mode',v)},'תאריך עברי')),
     f.mode==='g'?h('div',{key:'g',className:'g3'},h('div',null,h('label',{className:'f',htmlFor:'rd'},'יום'),inp('d','rd','number')),h('div',null,h('label',{className:'f',htmlFor:'rm'},'חודש'),inp('m','rm','number')),h('div',null,h('label',{className:'f',htmlFor:'ry'},'שנה'),inp('y','ry','number')))
     :h('div',{key:'h'},h('div',{className:'g3'},h('div',null,h('label',{className:'f',htmlFor:'rhd'},'יום'),inp('d','rhd','number')),h('div',{style:{gridColumn:'span 2'}},h('label',{className:'f',htmlFor:'rhy'},'שנה (תשפ״ז או 5787)'),inp('hy','rhy','text',{dir:'rtl',lang:'he'}))),
