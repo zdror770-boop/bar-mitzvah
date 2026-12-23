@@ -388,6 +388,15 @@ input[type=text],input[type=number],input[type=date],input[type=password],select
 .btn,.btn2,.chp,.tab,.back,.opt{font-family:"Fredoka","Rubik",sans-serif;font-weight:600}
 .applogo{display:block;width:min(300px,80vw);height:auto;margin:2px auto 6px;background:transparent;filter:drop-shadow(0 8px 12px rgba(11,63,168,.35))}
 .hdrlogo{height:44px;width:auto;background:transparent;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+
+/* ===== Contrast + layout fixes (2026-12-23 screenshot) ===== */
+.top .cnt2{color:#FFF3C4;font-weight:800;font-size:14px;text-shadow:0 1px 0 #07286E}
+.top .cnt{font-size:17px;font-weight:800}
+.note{color:#0B3FA8;font-weight:900;font-size:17px;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+.exl small{color:#FFE08A;font-weight:800;white-space:nowrap}
+#pathbox{margin-top:34px}
+.masc{top:0}
+.app{padding-bottom:150px}
 </style>
 </head>
 <body>
@@ -637,6 +646,7 @@ const STIC={'tr-1':'data:image/webp;base64,UklGRgpXAABXRUJQVlA4WAoAAAAQAAAAfwEAf
 const S=TOP.map((r,i)=>{const n=i+1;return {n,id:r[0],t:r[1],sh:r[2],k:r[3],si:STAGES.findIndex(g=>n>=g.r[0]&&n<=g.r[1]),st:'wait'}});
 const EXN={level:1,plan:2,vay:3};
 const EXT={level:'בדיקת רמה',plan:'בניית תוכנית אישית',vay:'תרגול ויקרא א׳ 1–13'};
+const EXS={level:'קוראים כמה פסוקים בקול',plan:'המסלול האישי שלך',vay:'הקשב לרב, קרא והתקדם'};
 const STXT={cur:'התחנה הבאה מחכה לך',done:'אלוף! הושלמה',sk:'סקיצה',wait:'עוד לא. תסיים את הקודמת'};
 const CHECK=h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:3.5,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d:'M5 12.5l4.5 4.5L19 7.5'}));
 const LOCK=h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.6,strokeLinecap:'round','aria-hidden':true},h('rect',{x:5,y:11,width:14,height:9,rx:2,fill:'currentColor',stroke:'none'}),h('path',{d:'M8 11V8a4 4 0 0 1 8 0v3'}));
@@ -661,7 +671,7 @@ function Path({dn,open,op}){
       h('path',{key:'b'+n,d:p,fill:'none',stroke:on?'var(--stitch-done)':'var(--stitch-todo)',strokeWidth:2,strokeLinecap:'round',strokeDasharray:'5 7'}));}});
   return h('div',{id:'pathbox',style:{height:L.H}},
     h('svg',{width:W,height:L.H,viewBox:`0 0 ${W} ${L.H}`,'aria-hidden':true},segs),
-    h('div',{className:'masc',style:{top:'0px'}},h('img',{src:mb?FLOW.poster:FLOW.welcome,alt:'דמות הרב מלווה את המסלול','data-pose':'welcome',className:'rabbi-anim',draggable:false,onError:()=>setMb(true),style:{width:'170px',height:'170px',objectFit:'contain',display:'block',background:'transparent'}})),
+    h('div',{className:'masc',style:{top:'0px'}},h('img',{src:mb?FLOW.poster:FLOW.welcome,alt:'דמות הרב מלווה את המסלול','data-pose':'welcome',className:'rabbi-anim',draggable:false,onError:()=>setMb(true),style:{width:'150px',height:'150px',objectFit:'contain',display:'block',background:'transparent'}})),
     STAGES.map((s,i)=>h('div',{key:'b'+i,id:'stage-'+i,className:'banner',style:{top:L.ban[i]}},
       h('div',null,h('div',{className:'bt'},'שלב '+s.L),h('h2',null,s.n)),
       h('div',{className:'bp'},`${cntDone(s,dn)} מתוך ${s.r[1]-s.r[0]+1}`))),
@@ -1268,7 +1278,7 @@ function App(){
       h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:(cnt*4)+'%'}})),
       h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},s.L)))),
       h('p',{key:'n',className:'note'},'התחנה הבאה מחכה לך 👇'),
-      h('div',{key:'ex',className:'card',style:{margin:'10px 16px 0'}},h('h2',null,'מתחילים כאן'),h('div',{className:'exl'},['level','plan','vay'].map(k=>h('button',{key:k,className:'btn sec',onClick:()=>go({v:'ex',id:k})},h('span',null,EXT[k]),h('small',null,dn[EXN[k]]?'אלוף! 🏆':'התחנה מחכה לך'))))),
+      h('div',{key:'ex',className:'card',style:{margin:'10px 16px 0'}},h('h2',null,'מתחילים כאן'),h('div',{className:'exl'},['level','plan','vay'].map(k=>h('button',{key:k,className:'btn sec',onClick:()=>go({v:'ex',id:k})},h('span',null,EXT[k]),h('small',null,dn[EXN[k]]?'אלוף! 🏆':EXS[k]))))),
       h(Path,{key:'p',dn:dn3,op:opn,open:n=>go({v:'st',n})}),h(Backup,{key:'bk',dn,restore})],
     view.v==='st'&&h(Station,{n:view.n,go,prof,tch}),
     (view.v==='tch'||view.v==='tch-st')&&!tUn&&h(TeacherLock,{go,onOk:()=>setTUn(true)}),
