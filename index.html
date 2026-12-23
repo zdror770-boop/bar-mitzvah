@@ -549,7 +549,7 @@ const PROF=mkStore('bm_v2_profile'),PAR=mkStore('bm_v2_parent');
 const REDUCED=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const applyTheme=t=>{try{if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')}catch(e){}};
 try{const p0=PROF.get();if(p0)applyTheme(p0.theme)}catch(e){}
-function useLocal(store,init){const [v,setV]=useState(()=>Object.assign({},init,store.get()||{}));const up=fn=>setV(o=>{const n=fn(o);store.set(n);return n});return [v,up]}
+function useLocal(store,init){const [v,setV]=useState(()=>Object.assign({},init,store.get()||{})),ref=useRef(v);const up=fn=>{const n=fn(ref.current);ref.current=n;store.set(n);setV(n)};return [v,up]}
 const ICO=d=>h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.2,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,width:24,height:24},d);
 const I_USER=ICO([h('circle',{key:1,cx:12,cy:8,r:4}),h('path',{key:2,d:'M4 21c0-4 4-6 8-6s8 2 8 6'})]);
 const I_SET=ICO([h('circle',{key:1,cx:12,cy:12,r:3}),h('path',{key:2,d:'M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'})]);
@@ -828,7 +828,7 @@ function Credits(){
     h('p',{className:'muted',style:{fontSize:12}},EXCREDIT)));
 }
 const ETN='\u0591';
-const QZ=mkStore('bm_v2_quiz'),VERS=mkStore('bm_v2_verses');
+const QZ=mkStore('bm_v2_quiz'),VERS=mkStore('bm_v2_verses'),PVERS=mkStore('bm_v3_pverses');
 const vcount=k=>{const o=VERS.get()||{};return (o[k]||[]).filter(Boolean).length};
 const MIC_UNAV='המיקרופון או ההקלטה לא זמינים כאן. אפשר להמשיך בקריאה בקול ובאישור עצמי.';
 const MIC_DENIED='הגישה למיקרופון לא אושרה. אפשר להמשיך בקריאה בקול ובאישור עצמי.';
@@ -948,15 +948,17 @@ function Confetti(){
 }
 function PReader({pdata,pre,onSave,saved}){
   const sec0=pre==='aliyah:all'?'all':(pre&&/^aliyah:[123]$/.test(pre)?+pre.slice(7):1);
-  const [sec,setSec]=useState(sec0),[i,setI]=useState(0),[sp,setSp]=useState('idle'),[sr,setSr]=useState(null),[done,setDone]=useState([]),[msg,setMsg]=useState(null),[started,setStarted]=useState(false);
+  const pvKey=sec=>pdata.slug+':'+sec,pvLoad=sec=>{const o=PVERS.get()||{};return o[pvKey(sec)]||{done:[],i:0}};
+  const [sec,setSec]=useState(sec0),[i,setI]=useState(()=>pvLoad(sec0).i||0),[sp,setSp]=useState('idle'),[sr,setSr]=useState(null),[done,setDone]=useState(()=>pvLoad(sec0).done||[]),[msg,setMsg]=useState(null),[started,setStarted]=useState(false);
+  const pvSave=(dn,idx)=>{const o=Object.assign({},PVERS.get()||{});o[pvKey(sec)]={done:dn,i:idx};PVERS.set(o)};
   const al=pdata.aliyot||[];
   const range=sec==='all'&&al.length>=3?[al[0].s,al[2].e]:(al[sec-1]?[al[sec-1].s,al[sec-1].e]:[0,Math.min(12,pdata.verses.length-1)]);
   const vs=pdata.verses.slice(range[0],range[1]+1),N=vs.length,v=vs[Math.min(i,N-1)]||{r:'',t:''};
   const clip=(pdata.slug==='vayikra'&&/^1:(\d+)$/.test(v.r)&&+v.r.slice(2)>=3&&+v.r.slice(2)<=13)?CLIPS[+v.r.slice(2)-1]:null;
   const au=useRef(null),adv=useRef(0);
-  useEffect(()=>{setI(0);setSp('idle');setSr(null);setDone([]);setStarted(false)},[sec,pdata.slug]);
+  const firstSec=useRef(true);useEffect(()=>{if(firstSec.current){firstSec.current=false;return}const sv=pvLoad(sec);setI(sv.i||0);setSp('idle');setSr(null);setDone(sv.done||[]);setStarted(false)},[sec]);
   useEffect(()=>()=>clearTimeout(adv.current),[]);
-  const proceed=()=>{setDone(d=>{const b=d.slice();b[i]=true;return b});setSp('ok');
+  const proceed=()=>{const b=done.slice();b[i]=true;setDone(b);pvSave(b,i<N-1?i+1:i);setSp('ok');
     adv.current=setTimeout(()=>{setSp('idle');if(i<N-1)setI(i+1);else setSp('summary')},1000)};
   const listenRead=()=>{
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -973,7 +975,7 @@ function PReader({pdata,pre,onSave,saved}){
       h('p',{className:'muted'},`פרשת ${pdata.nameHe} · ${sec==='all'?'שלוש העליות של יום חול':'עלייה '+ALN[sec-1]} · ${N} פסוקים`),
       h('button',{className:'btn',onClick:()=>setMsg(onSave({done:true,note:(saved&&saved.note)||'',hw:(saved&&saved.hw)||''}))},'אלוף! סיימתי את התחנה 🏆'),
       msg!==null&&h('p',{className:'good',role:'status'},saveMsg(msg))),
-    h('button',{className:'btn sec',onClick:()=>{setI(0);setSp('idle');setDone([])}},'תרגול חוזר'));
+    h('button',{className:'btn sec',onClick:()=>{setI(0);setSp('idle');setDone([]);pvSave([],0)}},'תרגול חוזר'));
   if(!started)return h('div',{className:'xr',role:'region','aria-label':'פתיחת התרגול'},
     h('div',{style:{textAlign:'center',padding:'12px 16px 24px'}},
       h('h1',{style:{fontSize:38,margin:'8px 0 6px',color:'var(--ink)'}},'יאללה, קוראים!'),
@@ -990,7 +992,7 @@ function PReader({pdata,pre,onSave,saved}){
         h('button',{className:'chp','aria-current':sec==='all',onClick:()=>setSec('all')},'כל השלוש')),
       h('div',{className:'xr-bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':N,'aria-valuenow':i+(done[i]?1:0),'aria-label':'התקדמות בפסוקים'},h('i',{style:{width:Math.round((i+(done[i]?1:0))/N*100)+'%'}})),
       h('div',{className:'xr-meta'},h('span',null,`פסוק ${i+1} מתוך ${N} · ${pdata.bookHe} ${v.r}`),
-        h('button',{className:'xr-prev',disabled:i===0,onClick:()=>{setSp('idle');setSr(null);setI(Math.max(0,i-1))}},'הפסוק הקודם')),
+        h('button',{className:'xr-prev',disabled:i===0,onClick:()=>{setSp('idle');setSr(null);const k=Math.max(0,i-1);setI(k);pvSave(done,k)}},'הפסוק הקודם')),
       h('div',{className:'xr-bub'},h('span',{className:'xr-badge'},'הפסוק הנוכחי: '+(i+1)),
         h('div',{className:'vt trope',dir:'rtl',lang:'he'},v.t)),
       clip?h('div',{className:'pn',style:{justifyContent:'center',margin:'18px 0 4px'}},
@@ -1015,7 +1017,7 @@ function PReader({pdata,pre,onSave,saved}){
 function Reader({saved,onSave,pre}){
   const pm=/^vayikra(?::(\d+))?$/.exec(pre||''),ex0=!!pm,startAt=pm&&pm[1]?Math.max(0,Math.min(EX.length-1,+pm[1]-1)):0;
   const [ph,setPh]=useState(ex0?'read':'setup'),[v,setV]=useState(()=>ex0?EX.slice():['']),[cuts,setCuts]=useState(ex0?[4,9]:null),[i,setI]=useState(startAt),[st0,setSt0]=useState(startAt),[lau,setLau]=useState(null),[heard,setHeard]=useState(false),[rx,setRx]=useState(null),
-    [fa,setFa]=useState(()=>ex0?Array(EX.length).fill(false):[]),[sp,setSp]=useState('idle'),[sr,setSr]=useState(null),[cst,setCst]=useState('idle'),[cp,setCp]=useState(false),[msg,setMsg]=useState(null),[go,setGo]=useState(false);
+    [fa,setFa]=useState(()=>ex0?Array.from({length:EX.length},(_,k)=>!!((VERS.get()||{}).vay||[])[k]):[]),[sp,setSp]=useState('idle'),[sr,setSr]=useState(null),[cst,setCst]=useState('idle'),[cp,setCp]=useState(false),[msg,setMsg]=useState(null),[go,setGo]=useState(false);
   const adv=useRef(0),cl=useRef(null),skip0=useRef(false),lauRef=useRef(null);
   const playing=cp;
   const stopClip=()=>{const a=cl.current;if(a){try{a.pause();if(a.currentTime>0)a.currentTime=0}catch(e){}}setCp(false);setCst('idle')};
@@ -1186,15 +1188,15 @@ function Backup({dn,restore}){
 
 const SLOTS=[['מצב יומיומי','מקום שמור לסצנה קצרה על מצב מהחיים.'],['הדגמה','ממתינה לתוכן המאושר. אין כאן נגן עד שיהיה סרטון מאושר.'],['תרגול או שאלה','מקום שמור לתרגול או לשאלה בעתיד.']];
 const CUSTOMS='כל מנהג (ספרדי, אשכנזי, חב״ד) יקבל בהמשך סרטון משלו, עד 3 דקות, רק מתוכן מאושר. לא ממזגים בין מנהגים ולא ממלאים חורים.';
-function ExLink({go,n}){const pre=n>=1&&n<=3?'aliyah:'+n:(n===4||n===5?'aliyah:all':undefined);return h('div',{className:'card',style:{textAlign:'center'}},h(Rabbi,{pose:'read',size:120}),h('button',{className:'btn',onClick:()=>go({v:'ex',id:'vay',pre})},'🎙️ עכשיו תורך — לתרגול הקריאה'))}
-function Station({n,go,prof,tch}){
-  const s=S[n-1],st=STAGES[s.si],pv=S[n-2],nx=S[n],done=!!(DONE3.get()||{})[s.id],tr=n<=5,op=stOpen(tch,s.id,prof&&prof.minhag);
+function ExLink({go,n}){const pre=n>=1&&n<=3?'aliyah:'+n:(n===4||n===5?'aliyah:all':undefined);return h('div',{className:'card',style:{textAlign:'center'}},h(Rabbi,{pose:'read',size:120}),h('button',{className:'btn',onClick:()=>go({v:'ex',id:'vay',pre,st:n})},'🎙️ עכשיו תורך — לתרגול הקריאה'))}
+function Station({n,go,prof,tch,done,markDone}){
+  const s=S[n-1],st=STAGES[s.si],pv=S[n-2],nx=S[n],tr=n<=5,op=stOpen(tch,s.id,prof&&prof.minhag);
   return h('div',{className:'page'},
     h('button',{className:'back',onClick:()=>go({v:'path'})},BACK,'חזרה למסלול'),
     h('div',{className:'st-hero'},h('img',{src:STIC[s.id],alt:s.t,draggable:false})),
     h('h1',{className:'stitle',style:{textAlign:'center'}},s.t),
     h('div',{className:'tags',style:{justifyContent:'center'}},h('span',{className:'tag '+(done?'done':op?'live':'wait')},done?'אלוף! 🏆 עוד תחנה מאחוריך':op?'התחנה פתוחה — יאללה!':'עוד לא. תסיים את הקודמת 💪')),
-    op?[h(StLesson,{key:'l'+s.id,id:s.id,tch,prof}),tr&&h(ExLink,{key:'c',go,n})]
+    op?[h(StLesson,{key:'l'+s.id,id:s.id,tch,prof}),tr&&h(ExLink,{key:'c',go,n}),!tr&&!done&&h('button',{key:'md',className:'btn',onClick:()=>markDone(s.id)},'אלוף! סיימתי את התחנה 🏆')]
     :tr?[h(ExLink,{key:'c',go,n})]
     :[h('div',{key:'a',className:'card',style:{textAlign:'center'}},h(Rabbi,{pose:'welcome',size:130}),h('h2',null,'עוד לא. תסיים את הקודמת 💪'))],
     h('div',{className:'pn'},
@@ -1420,8 +1422,8 @@ function Calc({goSt,saveDate}){
 }
 
 function App(){
-  const [prof,setProfS]=useState(()=>Object.assign({name:'',theme:'',entered:false,nusach:'',minhag:'',eventISO:'',event:'',parsha:''},PROF.get()||{}));
-  const updProf=p=>setProfS(o=>{const n=Object.assign({},o,p);PROF.set(n);return n});
+  const [prof,setProfS]=useState(()=>Object.assign({name:'',theme:'',entered:false,nusach:'',minhag:'',eventISO:'',event:'',parsha:''},PROF.get()||{})),profRef=useRef(prof);
+  const updProf=p=>{const n=Object.assign({},profRef.current,p);profRef.current=n;PROF.set(n);setProfS(n)};
   useEffect(()=>{applyTheme(prof.theme)},[prof.theme]);
   const [par,upPar]=useLocal(PAR,{prep:{},lists:{},shab:false});
   const [ltab,setLtab]=useState('tasks');
@@ -1429,19 +1431,26 @@ function App(){
   useLayoutEffect(()=>{try{const b=document.getElementById('boot');if(!b)return;const t=window.__bootT0,w=Math.max(0,1100-(typeof t==='number'?performance.now()-t:1100));const rm=REDUCED();setTimeout(()=>{if(rm){b.remove();return}b.classList.add('out');setTimeout(()=>{try{b.remove()}catch(e){}},260)},w)}catch(e){}},[]);
   const [view,setView]=useState(()=>({v:prof.entered?'path':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
   const dn={1:!!(rec[1]&&rec[1].done),2:!!(rec[2]&&rec[2].done),3:!!(rec[3]&&rec[3].done)},ex=dn[1]+dn[2]+dn[3];
-  const [d3]=useState(()=>DONE3.get()||{}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length;
+  const [d3,setD3]=useState(()=>{const o=Object.assign({},DONE3.get()||{});
+    /* מיגרציה: תרגול קריאה שהושלם בעבר (bm_v2_s3) מסמן את תחנות הקריאה */
+    const s3=STORES[3].get();if(s3&&s3.done&&!o['tr-1']){['tr-1','tr-2','tr-3','tr-4','tr-5'].forEach(id=>o[id]=true);DONE3.set(o)}
+    return o}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length;
+  const markDone=id=>{const o=Object.assign({},DONE3.get()||{});o[id]=true;DONE3.set(o);setD3(o)};
   const [reg,setReg]=useState(null),[regRes,setRegRes]=useState(null),[chosen,setChosen]=useState(''),[pdata,setPdata]=useState(null),[hist,setHist]=useState([]);
   const go=x=>{if(view.v==='path')sy.current=scrollY;setHist(hh=>hh.concat([view]).slice(-30));setView(x)};
   const goBack=()=>{if(view.v==='reg'&&reg){if(reg.i>0){setReg(Object.assign({},reg,{i:reg.i-1,err:''}));return}setReg(null);setView({v:'welcome'});return}
     setHist(hh=>{if(!hh.length)return hh;setView(hh[hh.length-1]);return hh.slice(0,-1)})};
   const loadParasha=async o=>{const d=await fetchParasha(o.sat.name);setPdata(d);updProf({eventISO:o.iso,event:`${o.g}, יום ${o.dow}`,parsha:o.sat.name,parshaSlug:d.slug});setChosen(o.iso+'|'+o.sat.name);return d};
-  useEffect(()=>{if(prof.parsha&&!pdata)fetchParasha(prof.parsha).then(setPdata).catch(()=>{})},[]);
+  useEffect(()=>{if(prof.parsha&&(!pdata||pdata.nameHe!==prof.parsha))fetchParasha(prof.parsha).then(setPdata).catch(()=>{})},[prof.parsha]);
   useEffect(()=>{scrollTo(0,view.v==='path'?sy.current:0)},[view.v,view.n]);
   useEffect(()=>{if(view.v!=='path')return;
     const f=()=>{let a=0;STAGES.forEach((s,i)=>{const el=document.getElementById('stage-'+i);if(el&&el.getBoundingClientRect().top<=170)a=i});setAct(a)};
     f();addEventListener('scroll',f,{passive:true});return()=>removeEventListener('scroll',f)},[view.v]);
   const jump=i=>{const el=document.getElementById('stage-'+i);if(el)el.scrollIntoView({block:'start',behavior:REDUCED()?'auto':'smooth'})};
-  const save=(n,r)=>{const ok=STORES[n].set(r);setRec(o=>Object.assign({},o,{[n]:r}));return ok};
+  const save=(n,r)=>{const ok=STORES[n].set(r);setRec(o=>Object.assign({},o,{[n]:r}));
+    if(r&&r.done&&n===3){const st=view.st||(view.pre==='aliyah:all'?4:/^aliyah:[123]$/.test(view.pre||'')?+view.pre.slice(7):null);
+      if(st&&S[st-1])markDone(S[st-1].id);else['tr-1','tr-2','tr-3','tr-4','tr-5'].forEach(markDone)}
+    return ok};
   const restore=r=>{let k=0,skip=0;for(let n=1;n<=25;n++){if(!r[n])continue;if(n>3){skip++;continue}if(!dn[n]){save(n,{done:true});k++}}return {k,skip}};
   const ic=d=>h('svg',{viewBox:'0 0 24 24','aria-hidden':true},d);
   const enter=to=>{updProf({entered:true});go(to)};
@@ -1467,7 +1476,7 @@ function App(){
       h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},['קריאת התורה','תפילין וקריאה','הלכות יומיום'][i])))),
       h('p',{key:'n',className:'note'},pdata?`פרשת ${pdata.nameHe} · התחנה הבאה מחכה לך 👇`:'התחנה הבאה מחכה לך 👇'),
       h(Path,{key:'p',dn:dn3,op:opn,open:n=>go({v:'st',n})}),h(Backup,{key:'bk',dn,restore})],
-    view.v==='st'&&h(Station,{n:view.n,go,prof,tch}),
+    view.v==='st'&&h(Station,{n:view.n,go,prof,tch,done:!!d3[S[view.n-1].id],markDone}),
     (view.v==='tch'||view.v==='tch-st')&&!tUn&&h(TeacherLock,{go,onOk:()=>setTUn(true)}),
     view.v==='tch'&&tUn&&h(Teacher,{tch,go}),
     view.v==='tch-st'&&tUn&&h(TeacherStation,{key:view.n,n:view.n,tch,upTch,go,prof}),
