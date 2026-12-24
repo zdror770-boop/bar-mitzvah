@@ -985,6 +985,19 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 /* opening rabbi full body */
 .wel-m img{width:auto!important;height:230px!important;object-fit:contain}
 .cur .dot::before,.cur.first .dot::before{opacity:1!important;animation:none!important;background:radial-gradient(circle at 50% 6%,#7ED957,#46A80A 54%,#2A7304)}
+
+/* ===== Banner overflow fix 2026-12-24 08:13 (user screenshot) =====
+   Root: gloss rule `.banner{position:relative}` overrode absolute, so
+   inset-inline shifted the full-width banner sideways off-screen. */
+#pathbox .banner{position:absolute!important;left:16px;right:16px;width:auto;max-width:none;margin:0;box-sizing:border-box;text-align:center}
+#pathbox .banner>div{width:100%;align-items:center;text-align:center}
+#pathbox .banner h2,#pathbox .banner .bt{width:100%;text-align:center;margin-inline:auto}
+/* global overflow guards: nothing wider than the app column */
+.app,.page,#pathbox{max-width:100%}
+.page>*{max-width:100%}
+.card,.btn,.opts,.g3{max-width:100%;box-sizing:border-box}
+/* same gloss-rule override broke bottom nav fixed positioning */
+.tabs{position:fixed!important;left:50%;right:auto;transform:translateX(-50%)}
 </style>
 </head>
 <body>
