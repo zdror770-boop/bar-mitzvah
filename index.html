@@ -1005,6 +1005,22 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}
 .wait .bdg.lk{background:radial-gradient(circle at 34% 24%,#E8E8E8,#9A9A9A 60%,#6E6E6E)!important;box-shadow:0 4px 0 #555,0 8px 14px rgba(0,0,0,.3)!important}
 .wait .dot::before{background:radial-gradient(circle at 50% 6%,#EDEDED,#B5B5B5 55%,#7D7D7D)!important}
 .wait .bdg.lk{border-color:#CFCFCF!important}
+
+/* ===== Paywall premium 79 (Royal) ===== */
+.pw-hero{text-align:center;background:linear-gradient(160deg,#2E7CF6,#1753C4 55%,#0B3FA8);border:4px solid #F2B134;border-radius:36px;padding:22px 18px 26px;margin-bottom:20px;box-shadow:0 14px 0 rgba(11,63,168,.35),0 24px 40px rgba(11,63,168,.35),inset 0 3px 0 rgba(255,255,255,.45)}
+.pw-title{font:700 34px/1.15 "Fredoka","Rubik",sans-serif;color:#FFE066;-webkit-text-stroke:1.5px #9A6200;text-shadow:0 3px 0 #9A6200,0 8px 18px rgba(0,0,0,.35);margin:6px 0 8px}
+.pw-sub{color:#EAF2FF;font-size:17px;font-weight:600;max-width:300px;margin:0 auto}
+.pw-card{text-align:center}
+.pw-price{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:14px}
+.pw-num{font:700 56px/1 "Fredoka","Rubik",sans-serif;color:#0B3FA8;text-shadow:0 3px 0 #FFD34D}
+.pw-per{font-weight:700;color:var(--muted)}
+.pw-list{list-style:none;margin:0 0 18px;padding:0;text-align:start;display:flex;flex-direction:column;gap:10px;font-size:16.5px;font-weight:600}
+.pw-list li{position:relative;padding-inline-start:34px}
+.pw-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:-1px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;background:radial-gradient(circle at 34% 26%,#7ED957,#46A80A 60%,#2A7304);box-shadow:0 3px 0 #2A7304}
+a.btn.pw-wa{display:block;background:linear-gradient(180deg,#3ED97E,#1FA855 60%,#128C4B);box-shadow:0 8px 0 #0C6B38,0 16px 26px rgba(18,140,75,.4),inset 0 3px 0 rgba(255,255,255,.5);font-size:21px;padding:20px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pw-strip{display:block;width:100%;margin:2px 0 12px;border:3px solid #C08410;border-radius:99px;padding:11px 16px;font:700 16.5px "Fredoka","Rubik",sans-serif;color:#3A2705;background:linear-gradient(180deg,#FFE08A,#F2B134 60%,#E39A10);box-shadow:0 6px 0 #C08410,0 12px 22px rgba(192,132,16,.4),inset 0 2px 0 rgba(255,255,255,.7);cursor:pointer}
+.pw-strip:active{transform:translateY(3px);box-shadow:0 3px 0 #C08410}
+#pwcode{text-align:center;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -1627,6 +1643,46 @@ function Backup({dn,restore}){
 const SLOTS=[['מצב יומיומי','מקום שמור לסצנה קצרה על מצב מהחיים.'],['הדגמה','ממתינה לתוכן המאושר. אין כאן נגן עד שיהיה סרטון מאושר.'],['תרגול או שאלה','מקום שמור לתרגול או לשאלה בעתיד.']];
 const CUSTOMS='כל מנהג (ספרדי, אשכנזי, חב״ד) יקבל בהמשך סרטון משלו, עד 3 דקות, רק מתוכן מאושר. לא ממזגים בין מנהגים ולא ממלאים חורים.';
 function ExLink({go,n}){const pre=n>=1&&n<=3?'aliyah:'+n:(n===4||n===5?'aliyah:all':undefined);return h('div',{className:'card',style:{textAlign:'center'}},h(Rabbi,{pose:'read',size:120}),h('button',{className:'btn',onClick:()=>go({v:'ex',id:'vay',pre,st:n})},'בוא נתחיל 🎙️'))}
+/* ===== פרימיום 79 ₪: 3 תחנות ראשונות חינם, השאר בקוד פתיחה ===== */
+const FREE_N=3,PREM=mkStore('bm_v3_premium');
+const CODE_HASHES=['91c5c81f4f348870fb2dae2054c9238072b120c8b546ee0788a2f2add7e4b56f','247ceb70ddefc43eea2ee1b3297fd2908773c6661cab2048c66c56786789a4dc','bfeeb1252610e3d7ea68e2a8340725090ce332345542772e58e07be05d984f02','bdfebe7f5d762383c79200744b9e30e008a697c519f48c00ef9be36cb221c10e','8c2382a2b2c5982daa71289da0e26c94c7b5a80f1a7bf5e5049dac3ca246c7f3','ca0974a104e25dc939e1030e2fdc7b7e2465ee9dda8f8d6d0e2824e7e30face1','5573b5013923150a214342aa0f57cf579b84b938234008ff59de2bb57550d423','2be43dfdee4cd0afdf6ff1e7434b21966acac4937fff719fb9d2ee1775db7fce','ff390fab3974e21c83f79aacea7477dddfe340ba19bcc645cbd0e344a490ce75','2a5a73cd318b51820e02fc85f08fe4041776160baae39f1891a56cf26507a98b','7a9d1a468cfc7a0a1d0724c737c2fb952f065c4e68a2e181f386bd85fbffb4a9','2f31db55108e3c46abe4aca741b8b4a262b04300906df55ddf5c50e15103eec6','17987e580e0f01c34aad1683f557e71a17b3be4ab7285fc3ebcc77a0631b5841','ad7e5c3ea8a372d4faa0fa046578dbf8611de6cc3182ae64b9842298aa4a797e','462acdb0042e3a4dd914f2b13c849ddbc8846769bf768c64146352ba0c553be2','0995ace5bdb350cb900f0959852c846875c259a0f9dd7e2f61d6fcdf9cb018c6','e64b93daf9d0565b0f2f8b57aab69e5ab3401f6368f4d9b27bbcb7c6d7712a09','fc71fc59031227fd66c6387ee66bd7f806d4499a55d46366b22d2388d3dff574','4a47ce837c6c04bc83a7ef4a0bfa9b2e5a08893d99d44bd1de6e181253205540','c686e046ed5ebaf970958642a348d8daca57d66c342170b41809bd04184c04a9'];
+const sha256=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')};
+function Paywall({go,onUnlock}){
+  const [code,setCode]=useState(''),[msg,setMsg]=useState(null),[busy,setBusy]=useState(false),[done,setDone]=useState(false);
+  const tryCode=async()=>{const c=code.trim().toUpperCase().replace(/\s+/g,'');
+    if(!c){setMsg({e:1,t:'הזינו את קוד הפתיחה שקיבלתם.'});return}
+    setBusy(true);setMsg(null);
+    try{const h=await sha256(c);
+      if(CODE_HASHES.includes(h)){PREM.set({on:true,at:new Date().toISOString().slice(0,10)});onUnlock();setDone(true)}
+      else setMsg({e:1,t:'הקוד לא נכון. בדקו שהעתקתם בדיוק כמו שקיבלתם.'});
+    }catch(e){setMsg({e:1,t:'לא הצלחנו לבדוק את הקוד במכשיר הזה. נסו שוב.'})}
+    setBusy(false)};
+  if(done)return h('div',{className:'page pw'},h(Confetti,{big:true}),
+    h('div',{className:'pw-hero'},h(Rabbi,{pose:'celebrate',size:170,label:'הרב קופץ משמחה'}),
+      h('h1',{className:'pw-title'},'נפתח! 👑'),h('p',{className:'pw-sub'},'כל המסע פתוח עכשיו. בהצלחה!')),
+    h('button',{className:'btn',style:{fontSize:22,padding:'20px'},onClick:()=>go({v:'path'})},'יאללה, למסלול!'));
+  return h('div',{className:'page pw'},h(TopBack,{onClick:()=>go({v:'path'}),label:'למסלול'}),
+    h('div',{className:'pw-hero'},h(Rabbi,{pose:'celebrate',size:150,label:'הרב מקבל את פניך'}),
+      h('h1',{className:'pw-title'},'פותחים את כל המסע 👑'),
+      h('p',{className:'pw-sub'},'שלוש התחנות הראשונות חינם. כדי להמשיך הלאה — פתיחה אחת למשפחה.')),
+    h('div',{className:'card pw-card'},
+      h('div',{className:'pw-price'},h('span',{className:'pw-num'},'79 ₪'),h('span',{className:'pw-per'},'חד־פעמי למשפחה · בלי מנוי')),
+      h('ul',{className:'pw-list'},
+        h('li',null,'כל 25 התחנות: קריאת התורה, תפילין והלכות יומיום'),
+        h('li',null,'תרגול הקריאה של הפרשה שלכם, פסוק־פסוק'),
+        h('li',null,'בדיקה קולית: קוראים בקול והאפליקציה מקשיבה'),
+        h('li',null,'אזור הורים: מעקב התקדמות והכנות לאירוע'),
+        h('li',null,'כל תוכן שיתווסף בהמשך — כלול')),
+      h('a',{className:'btn pw-wa',href:'https://wa.me/972584260770?text='+encodeURIComponent('רוצה לפתוח את כל האפליקציה ב־79 ₪'),target:'_blank',rel:'noopener noreferrer'},'💬 לשלם בביט בוואטסאפ'),
+      h('p',{className:'muted',style:{textAlign:'center',marginTop:10}},'שולחים הודעה, משלמים בביט, ומקבלים קוד פתיחה.')),
+    h('div',{className:'card'},
+      h('label',{className:'f',htmlFor:'pwcode',style:{marginTop:0}},'כבר יש לכם קוד פתיחה?'),
+      h('input',{id:'pwcode',type:'text',dir:'ltr',autoComplete:'off',autoCapitalize:'characters',placeholder:'BM-XXXX-XXXX',value:code,
+        onChange:e=>setCode(e.target.value),onKeyDown:e=>{if(e.key==='Enter')tryCode()}}),
+      h('button',{className:'btn',disabled:busy,onClick:tryCode},busy?'בודק…':'פתיחה 🔓'),
+      msg&&h('p',{className:msg.e?'err':'good',role:'status',style:{marginTop:10}},msg.t)));
+}
 function Station({n,go,prof,tch,done,markDone}){
   const s=S[n-1],st=STAGES[s.si],pv=S[n-2],nx=S[n],tr=n<=5,op=stOpen(tch,s.id,prof&&prof.minhag);
   return h('div',{className:'page'},
@@ -1865,7 +1921,7 @@ function App(){
   const [ltab,setLtab]=useState('tasks');
   const [tch,upTch]=useLocal(TCH,{}),[tUn,setTUn]=useState(false);
   useLayoutEffect(()=>{try{const b=document.getElementById('boot');if(!b)return;const t=window.__bootT0,w=Math.max(0,1100-(typeof t==='number'?performance.now()-t:1100));const rm=REDUCED();setTimeout(()=>{if(rm){b.remove();return}b.classList.add('out');setTimeout(()=>{try{b.remove()}catch(e){}},260)},w)}catch(e){}},[]);
-  const [view,setView]=useState(()=>({v:prof.entered?'path':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
+  const [view,setView]=useState(()=>({v:/[?&]pay=1/.test(location.search)?'pay':prof.entered?'path':'welcome'})),[rec,setRec]=useState(()=>({1:STORES[1].get(),2:STORES[2].get(),3:STORES[3].get()})),[act,setAct]=useState(0),sy=useRef(0);
   const dn={1:!!(rec[1]&&rec[1].done),2:!!(rec[2]&&rec[2].done),3:!!(rec[3]&&rec[3].done)},ex=dn[1]+dn[2]+dn[3];
   const [d3,setD3]=useState(()=>{const o=Object.assign({},DONE3.get()||{});
     /* מיגרציה: תרגול קריאה שהושלם בעבר (bm_v2_s3) מסמן את תחנות הקריאה */
@@ -1876,10 +1932,12 @@ function App(){
       if(sec==='2')o['tr-1']=true;
       if(sec==='3'){o['tr-1']=true;o['tr-2']=true}
       if(sec==='all'){o['tr-1']=true;o['tr-2']=true;o['tr-3']=true}})}catch(e){}
-    DONE3.set(o);return o}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length,opn={};S.forEach(x=>{opn[x.n]=x.n===1||!!dn3[x.n]||!!dn3[x.n-1]});
+    DONE3.set(o);return o}),dn3={};S.forEach(x=>{dn3[x.n]=!!d3[x.id]});const cnt=S.filter(x=>dn3[x.n]).length;
+  const [prem,setPrem]=useState(()=>{const p=PREM.get();return !!(p&&p.on)});
+  const opn={};S.forEach(x=>{opn[x.n]=x.n===1||!!dn3[x.n]||(!!dn3[x.n-1]&&(x.n<=FREE_N||prem))});
   const markDone=(id,show)=>{const o=Object.assign({},DONE3.get()||{});const was=!!o[id];o[id]=true;DONE3.set(o);setD3(o);if(show&&!was){const st=S.find(x=>x.id===id);setCeleb(st?st.n:1);setView({v:'celeb'})}};
   const [reg,setReg]=useState(null),[regRes,setRegRes]=useState(null),[chosen,setChosen]=useState(''),[pdata,setPdata]=useState(null),[hist,setHist]=useState([]),[celeb,setCeleb]=useState(0),[hl,setHl]=useState(0);
-  const go=x=>{if(view.v==='path')sy.current=scrollY;setHist(hh=>hh.concat([view]).slice(-30));setView(x)};
+  const go=x=>{if(x&&x.v==='st'&&x.n>FREE_N&&!prem&&!dn3[x.n])x={v:'pay',n:x.n};if(view.v==='path')sy.current=scrollY;setHist(hh=>hh.concat([view]).slice(-30));setView(x)};
   const goBack=()=>{if(view.v==='reg'&&reg){if(reg.i>0){setReg(Object.assign({},reg,{i:reg.i-1,err:''}));return}setReg(null);setView({v:'welcome'});return}
     setHist(hh=>{if(!hh.length)return hh;setView(hh[hh.length-1]);return hh.slice(0,-1)})};
   const loadParasha=async o=>{const d=await fetchParasha(o.sat.name);setPdata(d);updProf({eventISO:o.iso,event:`${o.g}, יום ${o.dow}`,parsha:o.sat.name,parshaSlug:d.slug});setChosen(o.iso+'|'+o.sat.name);return d};
@@ -1914,9 +1972,11 @@ function App(){
           h('button',{className:'ib','aria-label':'הפרופיל שלי',onClick:()=>go({v:'prof'})},I_USER),
           h('button',{className:'ib','aria-label':'הגדרות',onClick:()=>go({v:'set'})},I_SET))),
       h('div',{className:'prog'},h('span',{className:'pstar','aria-hidden':true},'⭐'),h('div',{className:'bar',role:'progressbar','aria-valuemin':0,'aria-valuemax':25,'aria-valuenow':cnt,'aria-label':'התקדמות בתחנות'},h('i',{style:{width:Math.max(cnt*4,cnt?8:0)+'%'}})),h('span',{className:'ppct'},(cnt*4)+'%')),
+      !prem&&h('button',{className:'pw-strip',onClick:()=>go({v:'pay'})},'👑 פתחו את כל המסע · 79 ₪ למשפחה'),
       h('div',{className:'chips'},STAGES.map((s,i)=>h('button',{key:i,className:'chp','aria-current':act===i,'aria-label':`מעבר לשלב ${s.L}: ${s.n}`,onClick:()=>jump(i)},['קריאת התורה','תפילין וקריאה','הלכות יומיום'][i])))),
       h(Path,{key:'p',dn:dn3,op:opn,hl,open:n=>{setHl(0);go({v:'st',n})}})],
     view.v==='celeb'&&h('div',{className:'page celeb'},h(Confetti,{big:true}),h(RoyalCeleb,{title:'אלוף! 🏆'}),h('div',{style:{display:'flex',justifyContent:'center',position:'relative',zIndex:2}},h(Rabbi,{pose:'celebrate',size:190,label:'הרב קופץ משמחה'})),h('p',{className:'celeb-sub'},celeb&&S[celeb-1]?('סיימת את תחנת '+S[celeb-1].t+'!'):'סיימת את התחנה!'),h('button',{className:'btn',style:{fontSize:23,padding:'20px 40px'},onClick:()=>{const nx=celeb<25?celeb+1:0;setHl(nx);setView({v:'path'});setTimeout(()=>{const el=document.getElementById('st-'+nx);if(el)el.scrollIntoView({block:'center',behavior:REDUCED()?'auto':'smooth'})},350)}},'אלוף! סיימתי')),
+    view.v==='pay'&&h(Paywall,{go,onUnlock:()=>setPrem(true)}),
     view.v==='st'&&h(Station,{n:view.n,go,prof,tch,done:!!d3[S[view.n-1].id],markDone}),
     (view.v==='tch'||view.v==='tch-st')&&!tUn&&h(TeacherLock,{go,onOk:()=>setTUn(true)}),
     view.v==='tch'&&tUn&&h(Teacher,{tch,go}),
