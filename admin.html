@@ -1,0 +1,74 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בדרך לבר־מצווה — מנהל</title>
+<link rel="icon" href="assets/icon-192.webp"><link rel="apple-touch-icon" href="assets/icon-180.webp">
+<meta name="theme-color" content="#1450C8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="בר־מצווה מנהל">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Rubik,sans-serif;background:linear-gradient(180deg,#8FD2FF,#EFF9FF 45%,#FFF6DE);min-height:100vh;color:#17315E}
+.wrap{max-width:680px;margin:auto;padding:18px 16px 40px}
+.head{background:linear-gradient(180deg,#2E7DE1,#1450C8);border:3px solid #F5C542;border-radius:26px;padding:16px;text-align:center;box-shadow:0 8px 0 rgba(11,63,168,.35)}
+.head img{width:min(300px,80vw);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.head h1{font-family:Fredoka;color:#FFF3C4;margin:4px 0 0;font-size:26px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 5px 0 rgba(23,49,94,.15);margin-top:14px}
+.btn{display:block;width:100%;padding:15px;border-radius:20px;border:3px solid rgba(255,255,255,.8);background:linear-gradient(180deg,#8BE35A,#3FBF2A 52%,#27991A);color:#fff;font-family:Fredoka;font-size:18px;box-shadow:0 6px 0 #176B0E;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.stat{background:#fff;border:3px solid #F5C542;border-radius:22px;padding:14px;text-align:center;box-shadow:0 5px 0 rgba(23,49,94,.15)}
+.stat b{font-family:Fredoka;font-size:34px;color:#1450C8;display:block}.stat span{font-weight:800;color:#4C5B80;font-size:13px}
+h2{font-family:Fredoka;color:#1450C8;margin:24px 4px 10px}
+.row{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(23,49,94,.12);font-weight:700}
+.row small{display:block;color:#4C5B80;font-weight:600;margin-top:3px}
+.prem{color:#B8860B}.new{border:3px solid #8BE35A}
+.done{margin-top:8px;background:#1450C8;color:#fff;border:0;border-radius:14px;padding:8px 16px;font-weight:800;cursor:pointer}
+#banner{display:none;background:#FFF1F1;border:2px solid #E05252;color:#A11;border-radius:18px;padding:12px;margin-top:14px;font-weight:700;white-space:pre-wrap}
+#err{color:#C00;font-weight:800;text-align:center}.muted{color:#4C5B80;font-weight:700}
+</style></head><body><div class="wrap">
+<div class="head"><img src="assets/logo.webp" alt="בדרך לבר־מצווה"><h1>אזור מנהל 👑</h1></div>
+<div id="login" class="card"><p class="muted" style="text-align:center">כניסה לבעלים בלבד</p><button class="btn" id="btn">כניסה עם גוגל</button><p id="err"></p></div>
+<div id="app" style="display:none">
+<div id="banner"></div>
+<div class="grid">
+<div class="stat"><b id="st-users">–</b><span>משתמשים</span></div>
+<div class="stat"><b id="st-prem">–</b><span>פתחו פרימיום 👑</span></div>
+<div class="stat"><b id="st-fb">–</b><span>הערות חדשות</span></div>
+<div class="stat"><b id="st-avg">–</b><span>ממוצע תחנות שהושלמו</span></div>
+</div>
+<h2>הערות מהמשתמשים</h2><div id="list"></div>
+<h2>משתמשים אחרונים</h2><div id="users"></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const DEMO=new URLSearchParams(location.search).has('demo');
+let auth=null,db=null;const OWNER='zdror770@gmail.com';
+if(!DEMO&&window.firebase){firebase.initializeApp({apiKey:"AIzaSyBwyAyG6ngEx3aP6S-3AJP0RsmYHVHJtmk",authDomain:"kal-sal.firebaseapp.com",projectId:"kal-sal",appId:"1:574789497025:web:9c9a18304d80d96ea4e440"});auth=firebase.auth();db=firebase.firestore();}
+const $=id=>document.getElementById(id),esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function showErr(l,e){const b=$('banner');b.style.display='block';b.textContent+=(b.textContent?'\n':'')+'⚠️ '+l+': '+(e&&e.message||e)}
+function render(users,fb){
+ $('login').style.display='none';$('app').style.display='block';
+ $('st-users').textContent=users.length;
+ $('st-prem').textContent=users.filter(u=>u.premium).length;
+ $('st-fb').textContent=fb.filter(f=>f.status==='new').length;
+ $('st-avg').textContent=users.length?(users.reduce((a,u)=>a+(u.done||0),0)/users.length).toFixed(1):'0';
+ $('users').innerHTML=users.length?users.slice(0,30).map(u=>`<div class="row">${esc(u.childName||u.name||'—')} ${u.premium?'<span class="prem">👑 פרימיום</span>':''}<small>${esc(u.email)}${u.parsha?' · פרשת '+esc(u.parsha):''} · ${u.done||0}/25 תחנות${u.lastSeen?' · '+new Date(u.lastSeen).toLocaleDateString('he-IL'):''}</small></div>`).join(''):'<p class="muted">אין משתמשים עדיין</p>';
+ $('list').innerHTML=fb.length?fb.map(f=>`<div class="row ${f.status==='new'?'new':''}">${esc(f.text)}<small>${esc(f.name)} ${esc(f.email)} · ${f.createdAt?new Date(f.createdAt).toLocaleString('he-IL'):''}</small>${f.status==='new'&&f.id?`<button class="done" data-id="${f.id}">סמן כטופל ✓</button>`:''}</div>`).join(''):'<p class="muted">אין הערות עדיין</p>';
+ document.querySelectorAll('.done').forEach(b=>b.onclick=async()=>{try{await db.collection('bm_feedback').doc(b.dataset.id).update({status:'done'});location.reload()}catch(e){showErr('עדכון נכשל',e)}});
+}
+if(DEMO){
+ render([{childName:'דוגמה — ילד א',email:'parent@example.com',parsha:'שמות',done:7,premium:true,lastSeen:Date.now()},{childName:'דוגמה — ילד ב',email:'parent2@example.com',parsha:'בא',done:3,premium:false,lastSeen:Date.now()}],
+ [{text:'דוגמה להערה מהורה',name:'הורה',email:'parent@example.com',createdAt:Date.now(),status:'new'}]);
+}else{
+ $('btn').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>$('err').textContent=e.message);
+ auth.onAuthStateChanged(async u=>{
+  if(!u)return;
+  if(u.email!==OWNER){$('err').textContent='אין הרשאה לחשבון '+u.email;await auth.signOut();return}
+  const [usR,fbR]=await Promise.allSettled([db.collection('bm_users').limit(500).get(),db.collection('bm_feedback').limit(200).get()]);
+  let users=[],fb=[];
+  if(usR.status==='fulfilled')users=usR.value.docs.map(d=>d.data()).sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
+  else showErr('קריאת משתמשים נכשלה — צריך חוקי Firestore ל־bm_users',usR.reason);
+  if(fbR.status==='fulfilled')fb=fbR.value.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  else showErr('קריאת הערות נכשלה — צריך חוקי Firestore ל־bm_feedback',fbR.reason);
+  render(users,fb);
+ });
+}
+</script></body></html>

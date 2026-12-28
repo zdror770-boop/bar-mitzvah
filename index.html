@@ -1175,6 +1175,9 @@ function Settings({prof,upd,go}){
       h('button',{className:'btn sec',onClick:()=>{if(!arm){setArm(true);return}try{PROF.set(null);PAR.set(null)}catch(e){}upd({name:'',theme:'',nusach:'',minhag:'',eventISO:'',event:'',parsha:''});setArm(false)}},arm?'לחצו שוב לאישור: מחיקת הפרופיל ונתוני ההורים':'מחיקת פרופיל ונתוני הורים'),
       arm&&h('button',{className:'btn sec',onClick:()=>setArm(false)},'ביטול'),
       h('p',{className:'muted',style:{marginTop:8}},'ההתקדמות בתחנות לא נמחקת.')),
+    h('div',{className:'card'},h('h2',null,'הערה למנהל'),
+      h('textarea',{id:'bm-fb',rows:3,maxLength:2000,placeholder:'כתבו כאן הערה או בקשה…',style:{width:'100%',borderRadius:14,padding:10,fontFamily:'Rubik',fontSize:15}}),
+      h('button',{className:'btn sec',onClick:()=>{const t=document.getElementById('bm-fb');if(window.bmSendFeedback)window.bmSendFeedback(t.value).then(ok=>{t.value=ok?'':'נכשל — נסו שוב';if(ok)t.placeholder='נשלח למנהל ✓'})}},'שליחת הערה למנהל')),
     h('p',{className:'muted',style:{fontSize:11,textAlign:'center',marginTop:18}},EXCREDIT));
 }
 const PREP=[['a1','עלייה ראשונה'],['a2','עלייה שנייה'],['a3','עלייה שלישית'],['br','ברכות'],['dr','דרשה']];
@@ -2000,6 +2003,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(h(App));
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
   try{
@@ -2025,8 +2029,21 @@ ReactDOM.createRoot(document.getElementById('root')).render(h(App));
       .then(function(){gate.style.display='none'})
       .catch(function(){firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider())});
   });
+  window.bmSendFeedback=function(text){
+    text=String(text||'').trim(); if(!text||!window.firebase||!firebase.firestore) return Promise.resolve(false);
+    var u=firebase.auth().currentUser; if(!u) return Promise.resolve(false);
+    return firebase.firestore().collection('bm_feedback').add({text:text.slice(0,2000),name:u.displayName||'',email:u.email||'',createdAt:Date.now(),status:'new'}).then(function(){return true}).catch(function(){return false});
+  };
+  function bmSync(u){
+    try{
+      var prof={}; try{prof=JSON.parse(localStorage.getItem('bm_v2_profile'))||{}}catch(e){}
+      var done=0; try{var d=JSON.parse(localStorage.getItem('bm_v3_done')); done=Array.isArray(d)?d.length:Object.keys(d||{}).length}catch(e){}
+      var prem=false; try{prem=!!JSON.parse(localStorage.getItem('bm_v3_premium'))}catch(e){}
+      firebase.firestore().collection('bm_users').doc(u.uid).set({name:u.displayName||'',email:u.email||'',childName:prof.name||'',parsha:prof.parsha||'',done:done,premium:prem,lastSeen:Date.now()},{merge:true}).catch(function(){});
+    }catch(e){}
+  }
   if(window.firebase&&firebase.auth){
-    firebase.auth().onAuthStateChanged(function(u){ if(u) gate.style.display='none'; });
+    firebase.auth().onAuthStateChanged(function(u){ if(u){gate.style.display='none';bmSync(u);} });
   }
 })();
 </script>
